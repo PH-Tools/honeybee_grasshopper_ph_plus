@@ -15,7 +15,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from rich import print
 
 from honeybee_ph_plus_rhino.phpp.bt_web._types import PHPPData
 from honeybee_ph_plus_rhino.phpp.bt_web._variants_data_schema import VARIANTS

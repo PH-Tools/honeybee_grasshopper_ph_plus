@@ -15,7 +15,6 @@ import pandas as pd
 import xlwings as xw
 from PHX.PHPP import phpp_app
 from PHX.xl import xl_app
-from rich import print
 
 
 def resolve_arguments(_args: list[str]) -> tuple[Path, Path | None]:
@@ -57,8 +56,7 @@ if __name__ == "__main__":
     phpp_conn = phpp_app.PHPPConnection(xl)
 
     try:
-        clr = "bold green"
-        msg = f"[{clr}]> connected to Excel doc: {phpp_conn.xl.wb.name}[/{clr}]"
+        msg = f"> connected to Excel doc: {phpp_conn.xl.wb.name}"
         xl.output(msg)
     except xl_app.NoActiveExcelRunningError as e:
         raise e

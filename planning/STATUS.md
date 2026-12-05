@@ -2,12 +2,13 @@
 
 Master index of tracked planning work in HBPH+.
 
-_Last updated: 2026-08-28_
+_Last updated: 2026-12-04_
 
 ## Active / current work
 
 | Item | Kind | Status | Pointer |
 |------|------|--------|---------|
+| PHPP reader scripts no longer import `rich` | Refactor (cross-repo; packet owned by PHX) | **Implemented on branch** `fix/phpp-readers-drop-rich` (2026-12-04) — PHX 1.60 drops `rich` from its dependencies, and PHX was the only route found for it into the Ladybug Tools Python. The four CPython scripts under `honeybee_ph_plus_rhino/phpp/` use the builtin `print`; the one `[bold green]` message in three of them is plain text. Not run against Excel | [PHX#157](https://github.com/PH-Tools/PHX/issues/157), PHX `planning/refactor/optional-dependency-extras.md` §4.1 |
 | `Infiltration from ACH` — 50Pa output unit mismatch | Bug fix | **Implemented** — automated verification passed | [`bug-fixes/infiltration-from-ach-units.md`](bug-fixes/infiltration-from-ach-units.md) |
 
 ## Archived
