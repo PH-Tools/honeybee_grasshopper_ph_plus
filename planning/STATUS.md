@@ -2,12 +2,13 @@
 
 Master index of tracked planning work in HBPH+.
 
-_Last updated: 2026-12-04_
+_Last updated: 2026-12-22_
 
 ## Active / current work
 
 | Item | Kind | Status | Pointer |
 |------|------|--------|---------|
+| Honeybee-PH v2 (shared collections) | Refactor (cross-repo; packet owned by honeybee_ph) | **Ready, waits for the release** — `Report Thermal Bridge Data` reads the Model's Thermal Bridges and requires Honeybee-PH 2.0. No other component needed a change. Merge to `main` only once Honeybee-PH 2.0 is on PyPI: the HBPH Installer takes HBPH+ from `main` | [#13](https://github.com/PH-Tools/honeybee_grasshopper_ph_plus/issues/13), honeybee_ph `planning/refactor/unified-model-registry-v2/` |
 | PHPP reader scripts no longer import `rich` | Refactor (cross-repo; packet owned by PHX) | **Complete** (2026-12-04, PR [#12](https://github.com/PH-Tools/honeybee_grasshopper_ph_plus/pull/12); released in v1.9.1) — PHX 1.60 drops `rich` from its dependencies, and PHX was the only route found for it into the Ladybug Tools Python. The four CPython scripts under `honeybee_ph_plus_rhino/phpp/` use the builtin `print`; the one `[bold green]` message in three of them is plain text. Not run against Excel | [PHX#157](https://github.com/PH-Tools/PHX/issues/157), PHX `planning/archive/optional-dependency-extras.md` §4.1 |
 | `Infiltration from ACH` — 50Pa output unit mismatch | Bug fix | **Implemented** — automated verification passed | [`bug-fixes/infiltration-from-ach-units.md`](bug-fixes/infiltration-from-ach-units.md) |
 

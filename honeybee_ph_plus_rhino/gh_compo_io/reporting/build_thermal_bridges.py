@@ -6,7 +6,7 @@
 from collections import defaultdict
 
 try:
-    from typing import Dict, List, Set, Tuple
+    from typing import Dict, List, Tuple
 except ImportError:
     pass  # Python 2.7
 
@@ -101,32 +101,22 @@ class GHCompo_CreateThermalBridges(object):
         # type: (model.Model) -> Dict[str, List[thermal_bridge.PhThermalBridge]]
         """Return a Dict of all the unique TB objects found in the Model, grouped by display_name."""
 
-        # -- First, get every unique TB object in the model
-        all_tbs = {}
-        for hb_room in _hb_model.rooms:
-            for (
-                tb_key,
-                tb,
-            ) in hb_room.properties.ph.ph_bldg_segment.thermal_bridges.items():
-                all_tbs[tb_key] = tb
+        # -- Ask the class, not the instance: in IronPython 2.7, hasattr() on the instance would run the
+        # -- property and hide any error it raises (such as two different TBs with the same identifier).
+        model_prop_ph = getattr(_hb_model.properties, "ph")
+        if not hasattr(type(model_prop_ph), "thermal_bridges"):
+            raise Exception(
+                "This version of Honeybee-PH+ needs Honeybee-PH 2.0 or newer. Download the latest "
+                "'hbph_installer.ghx' from https://github.com/PH-Tools/honeybee_grasshopper_ph/releases/latest, "
+                "run it to update both together, then restart Rhino. (An older installer can leave "
+                "Honeybee-PH 1.x in place.)"
+            )
 
-        # Now group the TBs by name
         tb_groups = defaultdict(list)
-        for tb in all_tbs.values():
+        for tb in model_prop_ph.thermal_bridges.values():
             tb_groups[tb.display_name].append(tb)
 
         return tb_groups
-
-    def get_all_tb_names(self, _hb_model):
-        # type: (model.Model) -> List[str]
-        """Return a list of all the unique TB object display_names found in the model."""
-
-        tb_names = set()
-        for hb_room in _hb_model.rooms:
-            for tb in hb_room.properties.ph.ph_bldg_segment.thermal_bridges.values():
-                tb_names.add(tb.display_name)
-
-        return sorted(list(tb_names))
 
     def get_tb_geometry(self, _hbph_tb):
         # type: (thermal_bridge.PhThermalBridge) -> Curve
@@ -200,7 +190,7 @@ class GHCompo_CreateThermalBridges(object):
         tb_groups = self.get_all_tb_groups_from_model(self.hb_model)
 
         # -- Build the thermal bridge curve geometry (with background meshes)
-        for i, tb_name in enumerate(self.get_all_tb_names(self.hb_model)):
+        for i, tb_name in enumerate(sorted(tb_groups)):
             # -- TB Geom and Rhino ObjectAttributes
             for tb in tb_groups[tb_name]:
                 # -- Add the background model geom to each branch

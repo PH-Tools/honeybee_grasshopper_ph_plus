@@ -14,7 +14,7 @@ STATUS: CANONICAL
 
 Imports resolve against sibling PH-Tools packages installed in the Rhino Python path (not via pip):
 
-- `honeybee_ph`, `honeybee_ph_rhino` (the base `honeybee_grasshopper_ph` package — **required**), `ph_units`.
+- `honeybee_ph` **2.0 or newer**, `honeybee_ph_rhino` (the base `honeybee_grasshopper_ph` package — **required**), `ph_units`. HBPH+ does not support Honeybee-PH 1.x: the current `hbph_installer.ghx` installs both together. (A copy saved before 2.0 asks pip for `honeybee-ph>=1.x`, which leaves an installed 1.x in place, but still takes HBPH+ from `main`.) Only `Report Thermal Bridge Data` needs 2.0 (it reads `model.properties.ph.thermal_bridges`); on 1.x it stops with a message that says to run the latest installer.
 - Ladybug/Honeybee core.
 - `.NET` APIs (`Rhino`, `Grasshopper`, `System`).
 
