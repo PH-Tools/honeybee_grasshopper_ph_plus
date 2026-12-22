@@ -106,8 +106,10 @@ class GHCompo_CreateThermalBridges(object):
         model_prop_ph = getattr(_hb_model.properties, "ph")
         if not hasattr(type(model_prop_ph), "thermal_bridges"):
             raise Exception(
-                "This version of Honeybee-PH+ needs Honeybee-PH 2.0 or newer. Run the 'HBPH Installer' "
-                "component to update both together, then restart Rhino."
+                "This version of Honeybee-PH+ needs Honeybee-PH 2.0 or newer. Download the latest "
+                "'hbph_installer.ghx' from https://github.com/PH-Tools/honeybee_grasshopper_ph/releases/latest, "
+                "run it to update both together, then restart Rhino. (An older installer can leave "
+                "Honeybee-PH 1.x in place.)"
             )
 
         tb_groups = defaultdict(list)

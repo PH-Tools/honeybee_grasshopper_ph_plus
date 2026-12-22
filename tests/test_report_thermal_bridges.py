@@ -53,7 +53,7 @@ def test_honeybee_ph_v1_is_refused_with_the_remedy(report):
     class ModelPhPropertiesV1(object):
         pass
 
-    with pytest.raises(Exception, match="needs Honeybee-PH 2.0 or newer.*HBPH Installer"):
+    with pytest.raises(Exception, match="needs Honeybee-PH 2.0 or newer.*releases/latest"):
         report.get_all_tb_groups_from_model(_model(ModelPhPropertiesV1()))
 
 
