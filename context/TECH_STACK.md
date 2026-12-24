@@ -37,6 +37,7 @@ Backend integration libraries in `honeybee_ph_plus_rhino/`: `phpp/` (PHPP reader
 
 ## Versioning & release
 
+- **`main` requires CI and allows auto-merge.** The ruleset *main: CI must pass* requires the PR checks, so a PR can arm auto-merge and GitHub merges it once they pass. Repository admins (direct planning pushes) and the deploy key *Release bump (CI)* bypass it. The release job in `.github/workflows/release.yml` checks out and pushes with that key (secret `RELEASE_DEPLOY_KEY`), because GitHub Actions' own token cannot bypass a repository ruleset. Version commits carry `[skip ci]` (`message` under `[tool.bumpversion]`), and the job checks the marker before it pushes. A removed or mismatched key fails the release at checkout; a read-only key or a missing bypass fails it at the push. Either way nothing is released: fix the key or the ruleset, then run the workflow again.
 - `bump-my-version` rewrites `RELEASE_VERSION` in `_component_info_.py`, commits (`bump: … [skip ci]`), tags `v{version}`.
 - `.github/workflows/release.yml` handles the release (manual dispatch or `repository_dispatch` from the base repo's orchestrator).
 - Do not hand-edit versions.
