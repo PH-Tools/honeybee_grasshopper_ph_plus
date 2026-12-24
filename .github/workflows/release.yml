@@ -92,7 +92,7 @@ jobs:
           trap 'rm -f "$key"' EXIT
           (umask 077 && printf '%s\n' "$RELEASE_DEPLOY_KEY" > "$key")
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          git push --atomic "git@github.com:${GITHUB_REPOSITORY}.git" main "$TAG"
+          git push --atomic "git@${GITHUB_SERVER_URL#https://}:${GITHUB_REPOSITORY}.git" main "$TAG"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
